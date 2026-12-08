@@ -33,7 +33,7 @@ Custom-quote services (events, fitness, business, drone, and custom projects) op
 
 ## Portfolio ordering
 
-All opens with a fixed, curated selection spanning every category, then continues with a balanced mix. Each portfolio figure stores `data-all-order` and `data-category-order`, allowing category filters to retain their own original sequence. Update both values when adding new images. All 84 current images are retained, with no random shuffle in the portfolio.
+All opens with a fixed, curated selection spanning every category, then continues with a balanced mix. Each portfolio figure stores `data-all-order` and `data-category-order`, allowing category filters to retain their own original sequence. Update both values when adding new images. All 88 current images are retained, with no random shuffle in the portfolio.
 
 ## Final pre-test additions
 

@@ -65,7 +65,7 @@
       <div class="booking-card-body">
         <p class="summary-code">${pkg.code}</p>
         <h3>${pkg.title}</h3>
-        <p>${pkg.description}</p>
+        <p>${pkg.description}${pkg.deliveryNote ? `<strong class="delivery-note">${pkg.deliveryNote}</strong>` : ''}</p>
         <div class="booking-card-meta"><span>${pkg.duration}</span><strong>${packagePrice(pkg)}</strong></div>
         ${pkg.price === null
           ? `<a class="btn btn-dark" href="contact.html?service=${encodeURIComponent(pkg.group)}">Request this service</a>`

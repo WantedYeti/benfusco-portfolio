@@ -67,6 +67,7 @@ window.BK_PACKAGES = {
   },
   'real-estate-photos': {
     id: 'real-estate-photos', category: 'real-estate', group: 'real-estate', service: 'Real Estate Media', code: 'RE 01',
+    deliveryNote: 'Photo and floor-plan delivery target: 2 business days after the shoot.',
     title: 'Listing Essentials', description: 'Professional listing photography, aerial perspectives, and a floor plan for properties up to 2,500 sq. ft.',
     duration: '1–2 hours', price: 350, deposit: 0, currency: 'CA$', contractType: 'real-estate',
     location: 'Ottawa, Gatineau, Aylmer & surrounding areas',
@@ -79,7 +80,7 @@ window.BK_PACKAGES = {
     title: 'Complete Listing Package', description: 'Photography, drone coverage, video, and a floor plan for properties up to 2,500 sq. ft.',
     duration: '2–3 hours', price: 550, deposit: 0, currency: 'CA$', contractType: 'real-estate',
     location: 'Ottawa, Gatineau, Aylmer & surrounding areas',
-    image: 'Images/Desktop/Portfolio%20Replacement/Real%20Estate/real-estate-07.jpg',
+    image: 'Images/Desktop/Portfolio%20Replacement/Real%20Estate/real-estate-04.jpg',
     includes: ['50 final listing images total, including interior, exterior, drone photos, and one basic 2D floor plan', 'Approximately 5–10 of the 50 images may be drone photos, weather and airspace permitting', 'One vertical or horizontal property walkthrough video', 'Drone video footage, weather and airspace permitting', 'Licensed music', 'High-resolution and web-ready delivery'],
     slots: { Morning: ['9:00 AM – 12:00 PM'], Afternoon: ['12:30 PM – 3:30 PM'], Evening: ['4:00 PM – 7:00 PM'] }
   },
@@ -88,7 +89,7 @@ window.BK_PACKAGES = {
     title: 'Premium 360 Package', description: 'Everything in Complete Listing plus an interactive 360° virtual property tour with 90 days of hosting.',
     duration: '2–3 hours', price: 695, deposit: 0, currency: 'CA$', contractType: 'real-estate',
     location: 'Ottawa, Gatineau, Aylmer & surrounding areas',
-    image: 'Images/Desktop/Portfolio%20Replacement/Real%20Estate/real-estate-07.jpg',
+    image: 'Images/Desktop/Portfolio%20Replacement/Real%20Estate/real-estate-14.jpg',
     includes: ['50 final listing images total, including interior, exterior, drone photos, and one basic 2D floor plan', 'Approximately 5–10 of the 50 images may be drone photos, weather and airspace permitting', 'One vertical or horizontal property walkthrough video', 'Drone video footage, weather and airspace permitting', 'Interactive 360° virtual property tour', '90 days of virtual-tour hosting', 'High-resolution and web-ready delivery'],
     slots: { Morning: ['9:00 AM – 12:00 PM'], Afternoon: ['12:30 PM – 3:30 PM'], Evening: ['4:00 PM – 7:00 PM'] }
   },
@@ -115,7 +116,7 @@ window.BK_PACKAGES = {
     title: 'Events & Concerts', description: 'Professional photo and video coverage for performances, celebrations, launches, and live events.',
     duration: 'Custom coverage', price: null, priceLabel: 'Custom Quote', deposit: 0, currency: 'CA$', contractType: 'inquiry',
     location: 'Ottawa, Gatineau & available for travel',
-    image: 'Images/Desktop/Concerts/Sepultra/13-2M2A2071-Edit.jpg',
+    image: 'Images/Desktop/Portfolio%20Replacement/Events/events-08.jpg',
     includes: ['Photo, video, or combined coverage', 'Edited highlight delivery', 'Event-specific usage options', 'Coverage planned around your run of show'],
     slots: { Preferred: ['Morning', 'Afternoon', 'Evening'] }
   },

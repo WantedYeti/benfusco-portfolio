@@ -1,5 +1,5 @@
 /* Service Worker: instant-feel repeat loads with smart caching */
-const SW_VERSION = 'v3.5.2-site-polish-20260919';
+const SW_VERSION = 'v3.6.0-portfolio-20261208';
 const CORE_CACHE = `core-${SW_VERSION}`;
 const IMG_CACHE = `img-${SW_VERSION}`;
 const STATIC_CACHE = `static-${SW_VERSION}`;
@@ -19,9 +19,9 @@ const CORE_ASSETS = [
   url('/contact.html'),
   url('/booking.html'),
   url('/site-gate.js?v=20260728.3'),
-  url('/exact.css?v=20260919.7'),
+  url('/exact.css?v=20261208.1'),
   url('/data/favorites.js?v=20260908.1'),
-  url('/exact.js?v=20260919.3'),
+  url('/exact.js?v=20261208.1'),
   url('/Images/Logo/logobutton.png'),
 ];
 

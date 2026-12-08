@@ -298,6 +298,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 48px;
   }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .section-exact { padding: 44px 4vw 58px; color: #f7f3ed; background: var(--night); }
 .section-exact .section-kicker { color: var(--night-muted); }
 .thumb-strip {
@@ -439,11 +440,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
   cursor: pointer;
 }
-.filter-btn:hover,
+@media (hover: hover) {
+  .filter-btn:not([aria-pressed]):hover, .filter-btn[aria-pressed="false"]:hover { border-color: var(--paper); }
+}
 .filter-btn.active,
 .filter-btn[aria-pressed="true"] { color: #111; background: var(--paper); border-color: var(--paper); }
 .portfolio-grid-exact {
-  width: min(1260px, 96vw);
+  width: min(1260px, 100%);
   margin: auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -474,11 +477,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .empty-gallery[hidden] { display: none; }
 .empty-gallery h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 30px; font-weight: 500; }
 .empty-gallery p { margin: 0 0 24px; color: var(--muted); }
-.load-wrap { margin-top: 32px; text-align: center; }
-.load-wrap[hidden] { display: none; }
-.portfolio-page .load-wrap .btn,
+.load-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; text-align: center; }
+.load-wrap [data-gallery-count] { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+.load-wrap [hidden] { display: none; }
+.portfolio-page .load-wrap [data-load-more],
 .portfolio-page .empty-gallery .btn-dark { color: #111; background: var(--paper); border-color: var(--paper); }
-.portfolio-page .load-wrap .btn:hover,
+.portfolio-page .load-wrap [data-load-more]:hover,
 .portfolio-page .empty-gallery .btn-dark:hover { color: #fff; background: transparent; }
 .lightbox {
   position: fixed;
@@ -514,7 +518,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .service-card h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 27px; font-weight: 500; }
 .service-card p { max-width: 310px; margin: 0 0 16px; color: var(--muted); font-size: 12px; }
 .service-card .price { margin-top: auto; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
-.service-actions { display: flex; gap: 8px; }
+.service-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.service-card#portraits > img { object-position: center 12%; }
+@media (min-width: 1101px) {
+  .service-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .service-card { grid-column: span 2; }
+  .service-card:is(#events, #fitness, #couples, #drone) { grid-column: span 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .service-grid #drone { grid-column: 1 / -1; }
+  .service-grid .service-card.featured { grid-template-columns: 1fr; }
+  .service-grid .service-card.featured > img { height: 300px; min-height: 0; }
+}
 .service-actions .btn { min-width: 0; padding-inline: 18px; }
 .service-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(320px, .72fr) minmax(0, 1.28fr); border-color: #aaa39b; box-shadow: var(--shadow); }
 .service-card.featured > img { height: 100%; min-height: 520px; }
@@ -629,7 +644,7 @@ body.exact-site.booking-shell { background: var(--soft); }
 .booking-shell .bk-sub { color: var(--muted); }
 .booking-progress { max-width: 900px; margin: 0 auto 32px; display: grid; grid-template-columns: repeat(5, 1fr); border-block: 1px solid var(--line); }
 .booking-progress span { padding: 13px 8px; color: #817b74; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
-.booking-progress span:first-child { color: #111; }
+.booking-progress > span:first-child { color: #111; }
 .booking-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
 .booking-filter { min-height: 38px; padding: 8px 15px; border: 1px solid var(--line); background: #fff; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
 .booking-filter.active { color: #fff; background: #111; border-color: #111; }

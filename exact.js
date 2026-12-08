@@ -202,7 +202,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterButtons = [...document.querySelectorAll('.filter-btn')];
   const portfolioItems = [...document.querySelectorAll('.portfolio-item')];
   const emptyGallery = document.querySelector('.empty-gallery');
-  const loadWrap = document.querySelector('.load-wrap');
+  const filterBar = document.querySelector('.filter-bar');
+  const galleryCount = document.querySelector('[data-gallery-count]');
+  const galleryInquiry = document.querySelector('[data-gallery-inquiry]');
+  const inquiryLabels = {
+    events: 'Request Event Coverage', fitness: 'Plan a Fitness Shoot',
+    'real-estate': 'Request Listing Media', business: 'Discuss a Business Project',
+    portraits: 'Plan a Portrait Session', weddings: 'Ask About Your Wedding Date',
+    couples: 'Plan a Couples Session'
+  };
   const loadButton = document.querySelector('[data-load-more]');
   let activeFilter = 'all';
   let visibleLimit = 9;
@@ -218,7 +226,13 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.toggle('is-paged', paged);
     });
     if (emptyGallery) emptyGallery.hidden = matchingCount !== 0;
-    if (loadWrap) loadWrap.hidden = matchingCount <= visibleLimit;
+    if (loadButton) loadButton.hidden = matchingCount <= visibleLimit;
+    if (galleryCount) galleryCount.textContent = `Showing ${Math.min(visibleLimit, matchingCount)} of ${matchingCount}`;
+    if (galleryInquiry) {
+      const service = { portraits: 'portrait', weddings: 'wedding' }[activeFilter] || activeFilter;
+      galleryInquiry.href = activeFilter === 'all' ? 'contact.html' : `contact.html?service=${service}`;
+      galleryInquiry.textContent = inquiryLabels[activeFilter] || 'Inquire About a Project';
+    }
   };
 
   const setFilter = (filter, updateUrl = true) => {
@@ -235,6 +249,16 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-pressed', String(active));
     });
     applyPortfolioState();
+    if (filterBar && portfolioGrid) {
+      const selected = filterBar.querySelector('.active');
+      if (selected && filterBar.scrollWidth > filterBar.clientWidth) {
+        const left = selected.offsetLeft - (filterBar.clientWidth - selected.offsetWidth) / 2;
+        filterBar.scrollTo({ left, behavior: 'instant' });
+      }
+      // Only a deliberate filter change should move the reader back to the first row.
+      const offset = portfolioGrid.getBoundingClientRect().top - filterBar.offsetHeight - 12;
+      if (updateUrl && offset < 0) window.scrollBy({ top: offset, behavior: 'instant' });
+    }
     if (updateUrl && window.history?.replaceState) {
       const url = new URL(window.location.href);
       if (filter === 'all') url.searchParams.delete('filter');
